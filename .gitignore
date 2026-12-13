@@ -1,0 +1,11 @@
+# Datasets & model artifacts
+data/
+*.pkl
+*.npz
+
+# IDE & OS files
+.idea/
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
