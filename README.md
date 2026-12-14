@@ -33,10 +33,11 @@ Place the raw CSV files inside `data/raw/`:
 
 ```text
 Book_Recommendation/
-├── Movie_Recommendation_System.ipynb  # EDA, data cleaning, feature engineering & modeling notebook
+├── Book_Recommendation_System.ipynb   # EDA, data cleaning, feature engineering, modeling & evaluation
 ├── app.py                             # Streamlit web application
 ├── requirements.txt                   # Python dependencies
 ├── .gitignore                         # Ignores raw/processed datasets and model artifacts
+├── models/                            # Saved compact recommender artifact (book_recommender.pkl)
 └── data/                              # Local only (not tracked in Git)
     ├── raw/                           # Original Goodbooks-10k CSVs
     └── processed/                     # Cleaned datasets and engineered features
@@ -45,10 +46,10 @@ Book_Recommendation/
 ## Pipeline & Progress
 
 - [x] **Step 1 — Data Inspection & Cleaning**: Audited missing values, duplicates, rating bounds, and key integrity; removed non-positive tag counts, deduplicated `(goodreads_book_id, tag_id)` pairs, normalized tag synonyms (`ya`, `sci-fi`, `nonfiction`), filtered non-genre shelf noise (`to-read`, `currently-reading`, `owned`, etc.), standardized `language_code`, and saved cleaned tables to `data/processed/`.
-- [ ] **Step 2 — Feature Engineering**: Build content feature soup (normalized author tokens + top 20 tags per book + Bayesian weighted rating) and a user-centered sparse Book × User rating matrix.
-- [ ] **Step 3 — Hybrid Modeling**: Combine TF-IDF content cosine similarity with collaborative item–item similarity and export compact top-K neighbor artifacts.
-- [ ] **Step 4 — Evaluation**: Qualitative spot-checks on popular titles and validation against held-out user ratings.
-- [ ] **Step 5 — Streamlit App**: Update `app.py` to serve book recommendations and render cover art directly from `image_url`.
+- [x] **Step 2 — Feature Engineering**: Built content feature soup (normalized author tokens + top 20 tags per book + Bayesian weighted rating) and a user-centered sparse Book × User rating matrix (`data/processed/books_features.csv` and `book_user_matrix.npz`).
+- [x] **Step 3 — Hybrid Modeling**: Combined L2-normalized TF-IDF content similarity with user-centered collaborative similarity and exported compact top-K neighbor artifacts (`models/book_recommender.pkl`).
+- [x] **Step 4 — Evaluation & Tuning**: Evaluated `ALPHA` from `0.0` to `1.0` on a leak-free held-out split across 1,500 users (HitRate@10, Precision@10, Recall@10, NDCG@10, Coverage) and added boxset/author diversity filtering.
+- [x] **Step 5 — Streamlit App**: Updated `app.py` to serve hybrid book recommendations with book covers directly from `image_url`, book previews, and diversity/boxset toggles.
 
 ## Recommendation Approach
 
@@ -73,7 +74,7 @@ Book_Recommendation/
 
 ## Usage
 
-1. Run the notebook (`Movie_Recommendation_System.ipynb`) to inspect, clean, engineer features, and export the model artifacts.
+1. Run the notebook (`Book_Recommendation_System.ipynb`) to inspect, clean, engineer features, evaluate, and export `models/book_recommender.pkl`.
 2. Launch the Streamlit app:
    ```bash
    streamlit run app.py
