@@ -48,8 +48,10 @@ Book_Recommendation/
 - [x] **Step 1 — Data Inspection & Cleaning**: Audited missing values, duplicates, rating bounds, and key integrity; removed non-positive tag counts, deduplicated `(goodreads_book_id, tag_id)` pairs, normalized tag synonyms (`ya`, `sci-fi`, `nonfiction`), filtered non-genre shelf noise (`to-read`, `currently-reading`, `owned`, etc.), standardized `language_code`, and saved cleaned tables to `data/processed/`.
 - [x] **Step 2 — Feature Engineering**: Built content feature soup (normalized author tokens + top 20 tags per book + Bayesian weighted rating) and a user-centered sparse Book × User rating matrix (`data/processed/books_features.csv` and `book_user_matrix.npz`).
 - [x] **Step 3 — Hybrid Modeling**: Combined L2-normalized TF-IDF content similarity with user-centered collaborative similarity and exported compact top-K neighbor artifacts (`models/book_recommender.pkl`).
-- [x] **Step 4 — Evaluation & Tuning**: Evaluated `ALPHA` from `0.0` to `1.0` on a leak-free held-out split across 1,500 users (HitRate@10, Precision@10, Recall@10, NDCG@10, Coverage) and added boxset/author diversity filtering.
-- [x] **Step 5 — Streamlit App**: Updated `app.py` to serve hybrid book recommendations with book covers directly from `image_url`, book previews, and diversity/boxset toggles.
+- [x] **Step 4 — Hybrid Validation & Testing**: Tuned `ALPHA` strictly on 500 Validation users, verified unbiased performance on 1,000 untouched Test users (`ALPHA = 0.8`), and added boxset/author diversity filtering.
+- [x] **Step 5 — 5 Classroom ML Algorithms**: Evaluated Linear Regression (Rating Prediction: `MAE`, `RMSE`) and Logistic Regression, KNN, Decision Tree, and Random Forest (Like vs. Dislike Classification: `Accuracy`, `Precision`, `Recall`, `F1`, `Macro F1`) using 4 training-only summary features.
+- [x] **Step 6 — Generalization & Validation Curve**: Verified low Train–Test gaps and plotted a Decision Tree `max_depth` validation curve to confirm no overfitting.
+- [x] **Step 7 — Streamlit App**: Updated `app.py` to serve hybrid book recommendations with book covers directly from `image_url`, book previews, and diversity/boxset toggles.
 
 ## Recommendation Approach
 
