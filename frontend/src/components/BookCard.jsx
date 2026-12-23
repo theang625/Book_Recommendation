@@ -15,7 +15,7 @@ export default function BookCard({ book, rank, onSelect }) {
         {book.authors}
       </p>
       <div className="book-footer">
-        <span className="rating">⭐ {book.average_rating}</span>
+        <span className="rating">{book.average_rating}</span>
         <span className="match-pill">
           {Math.round(book.hybrid_score * 100)}% match
         </span>
