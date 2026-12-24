@@ -1,3 +1,5 @@
+import { CheckIcon } from "./Icons";
+
 export default function FilterBar({
   topN,
   hideBoxsets,
@@ -6,8 +8,8 @@ export default function FilterBar({
 }) {
   return (
     <div className="controls-bar">
-      <label className="control-item">
-        Results:
+      <label className="control-select-wrap">
+        <span className="control-label">Show</span>
         <select
           className="control-select"
           value={topN}
@@ -19,23 +21,25 @@ export default function FilterBar({
         </select>
       </label>
 
-      <label className="control-item">
-        <input
-          type="checkbox"
-          checked={hideBoxsets}
-          onChange={(e) => onChange({ hideBoxsets: e.target.checked })}
-        />
-        Hide boxsets &amp; collections
-      </label>
+      <button
+        type="button"
+        className={`filter-pill${hideBoxsets ? " is-active" : ""}`}
+        aria-pressed={hideBoxsets}
+        onClick={() => onChange({ hideBoxsets: !hideBoxsets })}
+      >
+        {hideBoxsets && <CheckIcon size={13} />}
+        <span>Hide boxsets</span>
+      </button>
 
-      <label className="control-item">
-        <input
-          type="checkbox"
-          checked={diversifyAuthors}
-          onChange={(e) => onChange({ diversifyAuthors: e.target.checked })}
-        />
-        Diversify authors (max 2)
-      </label>
+      <button
+        type="button"
+        className={`filter-pill${diversifyAuthors ? " is-active" : ""}`}
+        aria-pressed={diversifyAuthors}
+        onClick={() => onChange({ diversifyAuthors: !diversifyAuthors })}
+      >
+        {diversifyAuthors && <CheckIcon size={13} />}
+        <span>Diversify authors</span>
+      </button>
     </div>
   );
 }

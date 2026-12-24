@@ -1,9 +1,36 @@
 import { useEffect, useState } from "react";
 import { getRecommendations, searchBooks } from "./api/booksApi";
 import FilterBar from "./components/FilterBar";
+import { BookIcon } from "./components/Icons";
 import RecommendationGrid from "./components/RecommendationGrid";
 import SearchBar from "./components/SearchBar";
 import SelectedBookCard from "./components/SelectedBookCard";
+
+function LoadingSkeleton() {
+  return (
+    <div className="skeleton-wrap" aria-busy="true" aria-label="Loading recommendations">
+      <div className="skeleton-selected">
+        <div className="skeleton-block skeleton-selected-cover" />
+        <div className="skeleton-selected-text">
+          <div className="skeleton-block skeleton-line short" />
+          <div className="skeleton-block skeleton-line lg" />
+          <div className="skeleton-block skeleton-line md" />
+          <div className="skeleton-block skeleton-line sm" />
+        </div>
+      </div>
+
+      <div className="book-grid">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div key={i} className="skeleton-card">
+            <div className="skeleton-block skeleton-card-cover" />
+            <div className="skeleton-block skeleton-line md" />
+            <div className="skeleton-block skeleton-line sm" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -73,16 +100,21 @@ export default function App() {
     }
   }
 
+  function handleSelectRecommendedBook(book) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    loadRecommendations({ bookId: book.book_id, title: book.title });
+  }
+
   return (
     <div className="page">
-      <header className="hero">
-        <div className="hero-inner">
-          <h1>Book Recommendation System</h1>
-          <p className="hero-sub">
-            Type any book title or author to test the hybrid model (80%
-            collaborative ratings + 20% content tags &amp; authors) and get
-            similar book recommendations instantly.
-          </p>
+      <header className="header">
+        <div className="header-inner">
+          <div className="header-copy">
+            <h1>Book Recommendations</h1>
+            <p className="header-sub">
+              Search a book you enjoyed to discover similar reads.
+            </p>
+          </div>
 
           <SearchBar
             query={query}
@@ -108,26 +140,29 @@ export default function App() {
       <main className="main">
         {error && <div className="error-box">{error}</div>}
 
-        {!result && !error && (
+        {loading && !result && <LoadingSkeleton />}
+
+        {!result && !error && !loading && (
           <div className="empty-state">
-            <h2>Search for a book to test your model</h2>
+            <div className="empty-icon">
+              <BookIcon size={28} />
+            </div>
+            <h2>Start with a book you love</h2>
             <p>
-              Pick one of the quick examples above or start typing any title
-              from the 10,000-book Goodbooks catalog.
+              Pick one of the suggestions above or search any title from the
+              10,000-book catalog.
             </p>
           </div>
         )}
 
         {result && (
-          <>
-            <SelectedBookCard book={result.query_book} alpha={result.alpha} />
+          <div className={`results-wrap${loading ? " is-loading" : ""}`}>
+            <SelectedBookCard book={result.query_book} />
             <RecommendationGrid
               books={result.recommendations}
-              onSelectBook={(book) =>
-                loadRecommendations({ bookId: book.book_id, title: book.title })
-              }
+              onSelectBook={handleSelectRecommendedBook}
             />
-          </>
+          </div>
         )}
       </main>
     </div>

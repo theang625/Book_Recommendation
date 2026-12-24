@@ -2,12 +2,15 @@ import BookCard from "./BookCard";
 
 export default function RecommendationGrid({ books, onSelectBook }) {
   return (
-    <>
+    <section className="recommendations">
       <div className="section-header">
-        <h2>Top {books.length} Recommended Books</h2>
-        <span className="section-hint">
-          Click any book card to explore its recommendations
-        </span>
+        <div className="section-title-group">
+          <h2>Recommended for you</h2>
+          <span className="section-count">
+            {books.length} {books.length === 1 ? "book" : "books"}
+          </span>
+        </div>
+        <span className="section-hint">Click a book to explore</span>
       </div>
 
       <div className="book-grid">
@@ -20,6 +23,6 @@ export default function RecommendationGrid({ books, onSelectBook }) {
           />
         ))}
       </div>
-    </>
+    </section>
   );
 }
